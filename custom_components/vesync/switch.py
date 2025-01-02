@@ -174,7 +174,7 @@ class VeSyncHumidifierDisplayHA(VeSyncSwitchEntity):
     @property
     def is_on(self):
         """Return True if it is locked."""
-        return self.device.details["display"]
+        return self.device.details.get("display", None)
 
     def turn_on(self, **kwargs):
         """Turn the lock on."""
@@ -236,7 +236,7 @@ class VeSyncHumidifierAutoOnHA(VeSyncSwitchEntity):
     @property
     def is_on(self):
         """Return True if in auto mode."""
-        return self.device.details["mode"] == "auto"
+        return self.device.details.get("mode", "unknown") == "auto"
 
     def turn_on(self, **kwargs):
         """Turn auto mode on."""
