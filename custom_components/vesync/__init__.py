@@ -1,9 +1,7 @@
 """VeSync integration."""
 
-from datetime import timedelta
 import logging
-
-from pyvesync.vesync import VeSync
+from datetime import timedelta
 
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import CONF_PASSWORD, CONF_USERNAME, Platform
@@ -11,6 +9,7 @@ from homeassistant.core import HomeAssistant, ServiceCall
 from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers.dispatcher import async_dispatcher_send
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
+from pyvesync.vesync import VeSync
 
 from .common import async_process_devices
 from .const import (
@@ -59,7 +58,15 @@ async def async_setup_entry(hass: HomeAssistant, config_entry: ConfigEntry) -> b
         _LOGGER.error("Unable to login to the VeSync server")
         return False
 
-    forward_setup = hass.config_entries.async_forward_entry_setup
+    try:
+        # async_forward_entry_setup(entry, platform) has been removed and replaced by async_forward_entry_setups(entry, list_of_platforms)
+        # try to use the new function here, and if it fails fall back to the old one
+        def real_forward_setup(entry, platform):
+            return hass.config_entries.async_forward_entry_setups(entry, [platform])
+
+        forward_setup = real_forward_setup
+    except AttributeError:
+        forward_setup = hass.config_entries.async_forward_entry_setup
 
     hass.data[DOMAIN] = {config_entry.entry_id: {}}
     hass.data[DOMAIN][config_entry.entry_id][VS_MANAGER] = manager
