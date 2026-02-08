@@ -1,7 +1,7 @@
 
 # **Important message**
 > 
-> This a fork of the existing archived project created by vlebourl. Please contribute here.
+> This fork is no longer maintained. Please use https://github.com/haext/custom_vesync
 
 [![hacs_badge](https://img.shields.io/badge/HACS-Default-orange.svg)](https://github.com/custom-components/hacs)
 [![GitHub release](https://img.shields.io/github/v/release/vlebourl/custom_vesync.svg)](https://GitHub.com/vlebourl/custom_vesync/releases/)
